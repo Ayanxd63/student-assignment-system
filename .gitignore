@@ -1,0 +1,15 @@
+# Uploaded user files — not part of the code
+/uploads/assignments/*
+/uploads/submissions/*
+!/uploads/assignments/.htaccess
+!/uploads/submissions/.htaccess
+
+# Local editor + OS files
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local dev leftovers
+test_step*.php
+db_test.php
