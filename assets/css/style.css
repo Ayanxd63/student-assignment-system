@@ -1,0 +1,1021 @@
+/* style.css — Global stylesheet for the Student Assignment System.
+   Extends Bootstrap 5. Change the colours in :root below to restyle
+   the whole site in one place. Team: Ibad Ullah, Muhammad Ilyas,
+   Haroon Rashid — Govt. Degree College Totakan. */
+
+/* ============================================================
+   1. CSS Variables — Theme Tokens
+   Change these to restyle the entire site in one place.
+   ============================================================ */
+:root {
+    --primary:       #166534;   /* Deep green — main brand colour */
+    --primary-dark:  #14532d;   /* Darker green for hovers       */
+    --secondary:     #b45309;   /* Warm amber — accent colour    */
+    --accent:        #0d9488;   /* Teal — highlights             */
+    --success:       #16a34a;
+    --warning:       #d97706;
+    --danger:        #dc2626;
+
+    --bg-light:      #f7f6f2;   /* Warm off-white page background */
+    --bg-card:       #ffffff;   /* Card background               */
+    --text-main:     #1e293b;   /* Main text colour              */
+    --text-muted:    #5b6b7f;   /* Muted / secondary text        */
+    --border:        #e2e8f0;   /* Borders & dividers            */
+
+    --font-main:     'Inter', system-ui, -apple-system, sans-serif;
+    --font-display:  Georgia, 'Times New Roman', serif;  /* Headings — academic feel */
+    --radius-sm:     6px;
+    --radius-md:     12px;
+    --radius-lg:     20px;
+    --shadow-sm:     0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+    --shadow-md:     0 4px 16px rgba(0,0,0,.10);
+    --shadow-lg:     0 10px 40px rgba(0,0,0,.15);
+    --transition:    all 0.25s ease;
+}
+
+
+/* ============================================================
+   2. Base / Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.65;
+    /* Makes footer stick to bottom on short pages */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Main content area grows to push footer down */
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Headings use a serif display face — academic, human feel */
+h1, h2,
+.hero-title,
+.section-title,
+.navbar-brand {
+    font-family: var(--font-display);
+    letter-spacing: -0.2px;
+}
+
+
+/* ============================================================
+   3. Navbar
+   ============================================================ */
+.navbar {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%) !important;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: -0.3px;
+}
+
+.navbar-brand i {
+    color: #fbbf24; /* Gold icon */
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 0.85rem !important;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    background-color: rgba(255,255,255,.15);
+}
+
+/* Active link indicator */
+.nav-link.active {
+    background-color: rgba(255,255,255,.2);
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   4. Hero Section — Landing Page
+   ============================================================ */
+.hero-section {
+    background: linear-gradient(135deg, #14532d 0%, #166534 55%, #15803d 100%);
+    color: white;
+    padding: 5rem 0 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative blurred circles in the hero background */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,.05);
+    border-radius: 50%;
+    top: -150px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,.05);
+    border-radius: 50%;
+    bottom: -100px;
+    left: -80px;
+    pointer-events: none;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.25rem); /* Responsive font size */
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+}
+
+.hero-title .highlight {
+    color: #fbbf24; /* Gold highlight word */
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.88;
+    max-width: 540px;
+    line-height: 1.7;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    backdrop-filter: blur(4px);
+    border-radius: 50px;
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+/* Floating illustration card on hero right side */
+.hero-illustration {
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    backdrop-filter: blur(8px);
+    text-align: center;
+    color: white;
+    animation: float 4s ease-in-out infinite; /* Floating animation */
+}
+
+.hero-illustration i {
+    font-size: 5rem;
+    color: #fde68a;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.hero-illustration .stat-row {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1.5rem;
+    gap: 1rem;
+}
+
+.hero-illustration .stat-item {
+    background: rgba(255,255,255,.15);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    flex: 1;
+}
+
+.hero-illustration .stat-num {
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: block;
+}
+
+.hero-illustration .stat-label {
+    font-size: 0.75rem;
+    opacity: 0.8;
+}
+
+
+/* ============================================================
+   5. Feature Cards — "How It Works" section
+   ============================================================ */
+.section-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.3px;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: var(--transition);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle top-border accent on hover */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+}
+
+.feature-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Icon circle inside feature card */
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+    font-size: 1.75rem;
+}
+
+.feature-icon.blue   { background: #dbeafe; color: var(--primary);   }
+.feature-icon.purple { background: #ede9fe; color: var(--secondary); }
+.feature-icon.cyan   { background: #cffafe; color: #0891b2;          }
+.feature-icon.green  { background: #dcfce7; color: var(--success);   }
+
+.feature-card h5 {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-main);
+    margin-bottom: 0.6rem;
+}
+
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 0;
+}
+
+/* Role cards in the "Who Uses It?" section */
+.role-card {
+    border-radius: var(--radius-md);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    color: white;
+    transition: var(--transition);
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.role-card.admin   { background: linear-gradient(135deg, #1e40af, #2563eb); }
+.role-card.teacher { background: linear-gradient(135deg, #6d28d9, #7c3aed); }
+.role-card.student { background: linear-gradient(135deg, #0e7490, #0891b2); }
+
+.role-card i {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    opacity: 0.9;
+}
+
+.role-card h5 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.role-card p {
+    font-size: 0.88rem;
+    opacity: 0.85;
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   6. Auth Cards — Login & Register pages
+   ============================================================ */
+.auth-wrapper {
+    min-height: calc(100vh - 130px); /* Full viewport minus navbar+footer */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+}
+
+.auth-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid var(--border);
+}
+
+.auth-card .auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-card .auth-icon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.auth-card h2 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.25rem;
+}
+
+.auth-card .auth-subtitle {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* Wider card for the register form (more fields) */
+.auth-card.wide {
+    max-width: 540px;
+}
+
+
+/* ============================================================
+   7. Form Styles
+   ============================================================ */
+.form-label {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-main);
+    margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 0.85rem;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    background-color: #fafafa;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+    background-color: white;
+}
+
+/* Input group icon alignment */
+.input-group-text {
+    background-color: #f1f5f9;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+}
+
+/* Form error/success states */
+.form-control.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control.is-valid {
+    border-color: var(--success);
+}
+
+/* Alert boxes for flash messages */
+.alert {
+    border-radius: var(--radius-sm);
+    font-size: 0.92rem;
+    border-left: 4px solid;
+    padding: 0.85rem 1rem;
+}
+
+.alert-danger  { border-left-color: var(--danger);  }
+.alert-success { border-left-color: var(--success); }
+.alert-warning { border-left-color: var(--warning); }
+.alert-info    { border-left-color: var(--accent);  }
+
+
+/* ============================================================
+   8. Buttons
+   ============================================================ */
+.btn {
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    letter-spacing: 0.2px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), #4f46e5);
+    border: none;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-dark), #4338ca);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37,99,235,.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Full-width submit button used in auth forms */
+.btn-auth {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+}
+
+
+/* ============================================================
+   9. Role Badges (Navbar)
+   ============================================================ */
+.role-badge-admin {
+    background-color: #1e40af;
+    color: white;
+    border-radius: 50px;
+    font-size: 0.72rem;
+}
+
+.role-badge-teacher {
+    background-color: #6d28d9;
+    color: white;
+    border-radius: 50px;
+    font-size: 0.72rem;
+}
+
+.role-badge-student {
+    background-color: #0e7490;
+    color: white;
+    border-radius: 50px;
+    font-size: 0.72rem;
+}
+
+
+/* ============================================================
+  10. Footer
+   ============================================================ */
+.footer {
+    background: #0f172a !important; /* Very dark navy */
+}
+
+.footer-link {
+    color: #94a3b8;  /* Muted grey */
+    font-size: 0.9rem;
+    display: block;
+    padding: 0.1rem 0;
+    transition: var(--transition);
+}
+
+.footer-link:hover {
+    color: white;
+    padding-left: 4px;
+}
+
+
+/* ============================================================
+  11. Utilities / Helpers
+   ============================================================ */
+
+/* Page section padding */
+.section-pad {
+    padding: 4rem 0;
+}
+
+/* Gradient text effect */
+.text-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Step number circles (used on landing page) */
+.step-number {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Divider line between form sections */
+.form-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 1.25rem 0;
+}
+
+.form-divider::before,
+.form-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* Stats counter box */
+.stat-box {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+}
+
+.stat-box .number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+}
+
+.stat-box .label {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+
+/* ============================================================
+  12. Animations
+   ============================================================ */
+
+/* Floating animation for hero illustration */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-12px); }
+}
+
+/* Fade-in-up animation for sections */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Staggered animation delays for card grids */
+.fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+.fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+.fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+.fade-in-up:nth-child(4) { animation-delay: 0.4s; }
+
+/* Interactive card hover lift */
+.hover-lift {
+    transition: var(--transition);
+}
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+
+/* ============================================================
+   Responsive Tweaks
+   ============================================================ */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 3rem 0 2.5rem;
+        text-align: center;
+    }
+
+    .hero-subtitle {
+        margin: 0 auto;
+    }
+
+    .hero-illustration {
+        margin-top: 2rem;
+    }
+
+    .auth-card {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .section-pad {
+        padding: 2.5rem 0;
+    }
+}
+
+/* ============================================================
+   13. Admin Dashboard Styles
+   ============================================================ */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f1f5f9;
+}
+
+/* Admin Sidebar */
+.admin-sidebar {
+    width: 260px;
+    background: #0f172a; /* Deep navy */
+    color: #e2e8f0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    z-index: 1040;
+}
+
+.sidebar-brand {
+    padding: 1.25rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sidebar-brand i {
+    font-size: 1.8rem;
+    color: #f59e0b; /* Amber/gold */
+}
+
+.sidebar-brand h6 {
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.sidebar-brand small {
+    color: #94a3b8;
+    font-size: 0.72rem;
+    display: block;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 1rem 0.75rem;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sidebar-heading {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    font-weight: 700;
+    padding: 0.75rem 0.75rem 0.35rem;
+}
+
+.sidebar-item {
+    margin-bottom: 0.2rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.85rem;
+    color: #94a3b8;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.sidebar-link i {
+    font-size: 1.15rem;
+    width: 22px;
+    text-align: center;
+}
+
+.sidebar-link:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-link.active {
+    color: white;
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Admin Main Content */
+.admin-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Topbar */
+.admin-topbar {
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.topbar-college {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-body {
+    padding: 1.75rem;
+    flex: 1;
+}
+
+/* Admin Stat Metric Cards */
+.admin-stat-card {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e2e8f0;
+    transition: var(--transition);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+}
+
+.admin-stat-card .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+}
+
+.stat-icon.blue   { background: #eff6ff; color: #2563eb; }
+.stat-icon.green  { background: #f0fdf4; color: #16a34a; }
+.stat-icon.purple { background: #faf5ff; color: #9333ea; }
+.stat-icon.amber  { background: #fffbeb; color: #d97706; }
+.stat-icon.cyan   { background: #ecfeff; color: #0891b2; }
+.stat-icon.rose   { background: #fff1f2; color: #e11d48; }
+
+.admin-stat-card .stat-count {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-top: 0.5rem;
+}
+
+.admin-stat-card .stat-title {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Admin Table Container */
+.admin-card {
+    background: white;
+    border-radius: var(--radius-md);
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.admin-card-header {
+    padding: 1rem 1.25rem;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin-card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Mobile Sidebar Drawer */
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -270px;
+    }
+
+    .admin-sidebar.show {
+        left: 0;
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+        z-index: 1030;
+        display: none;
+    }
+
+    .sidebar-backdrop.show {
+        display: block;
+    }
+
+    .admin-body {
+        padding: 1rem;
+    }
+}
+
+/* ============================================================
+   14. Small Mobile Viewport Optimizations (360px - 400px)
+   ============================================================ */
+@media (max-width: 576px) {
+    .hero-title {
+        font-size: 1.85rem !important;
+        line-height: 1.25 !important;
+    }
+    .hero-subtitle {
+        font-size: 0.95rem !important;
+    }
+    .admin-stat-card {
+        padding: 1rem 0.85rem;
+    }
+    .admin-stat-card .stat-count {
+        font-size: 1.5rem;
+    }
+    .admin-stat-card .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.15rem;
+    }
+    .admin-card-header {
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.5rem;
+    }
+    .table-responsive {
+        border-radius: 0;
+        -webkit-overflow-scrolling: touch;
+    }
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px;
+    }
+    .pagination .page-item .page-link {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.8rem;
+    }
+    .navbar-brand {
+        font-size: 0.95rem !important;
+    }
+}
+
+@media (max-width: 390px) {
+    body {
+        font-size: 0.9rem;
+    }
+    .admin-body {
+        padding: 0.75rem 0.5rem;
+    }
+    .breadcrumb {
+        font-size: 0.75rem;
+    }
+    .auth-card {
+        padding: 1.25rem 0.85rem;
+    }
+    .stat-row {
+        gap: 0.5rem;
+    }
+    .stat-item {
+        padding: 0.4rem;
+    }
+    .hero-badge {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+    }
+}
+
