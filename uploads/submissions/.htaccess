@@ -1,0 +1,33 @@
+# ============================================================
+# .htaccess — Direct Access Restriction for Student Submissions
+# ============================================================
+# Project : Student Assignment Submission System
+# College : Government Degree College Totakan
+# ============================================================
+#
+# Prevents direct public HTTP access to files in uploads/submissions/.
+# All file downloads MUST be authenticated and authorized via
+# the secure PHP download handlers:
+#   - student/download_submission.php
+#   - teacher/download_submission.php
+#
+# Prevents execution of PHP, Perl, CGI, or shell scripts.
+# ============================================================
+
+# Disable directory listing
+Options -Indexes -ExecCGI
+
+# Deny execution of server-side scripts
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phps|phar|inc|cgi|pl|py|sh|bash|exe)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Block direct browser access to all files in this directory
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order Deny,Allow
+    Deny from all
+</IfModule>
