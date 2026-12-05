@@ -1,0 +1,28 @@
+# ============================================================
+# .htaccess — Direct Access Restriction for Uploaded Files
+# ============================================================
+# Project : Student Assignment Submission System
+# College : Government Degree College Totakan
+# ============================================================
+#
+# Prevents direct public HTTP access to files in uploads/assignments/.
+# All file downloads MUST be authenticated and authorized via
+# the secure PHP download handlers:
+#   - student/download_assignment.php
+#   - teacher/download_assignment.php
+#
+# PHP file read functions (readfile, fopen) running on the server
+# bypass Apache URL routing and can stream the files securely.
+# ============================================================
+
+# Prevent directory listing
+Options -Indexes
+
+# Deny direct browser access to files in this directory
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order Deny,Allow
+    Deny from all
+</IfModule>
