@@ -1,62 +1,52 @@
 <?php
-/**
- * ============================================================
- * database.php — Database Configuration & Connection
- * ============================================================
- * Project : Student Assignment Submission System
- * College : Government Degree College Totakan
- * Team    : Ibad Ullah, Muhammad Ilyas, Haroon Rashid
- * ============================================================
- *
- * This file creates ONE reusable PDO database connection.
- * All other files include this file to communicate with MySQL.
- *
- * WHY PDO?
- *  - Prepared statements prevent SQL Injection attacks.
- *  - Native support for utf8mb4 encoding (supports all languages + emojis).
- *  - Object-oriented exception handling with secure error masking.
- */
+// Database connection for the Student Assignment Submission System.
+//
+// Every page in the project includes this file. It opens one shared
+// MySQL connection ($pdo) that the whole system uses. Change the
+// settings below if the database moves to another server.
 
-// ─── Database Credentials ────────────────────────────────────
-if (!defined('DB_HOST'))    define('DB_HOST', '127.0.0.1');            // IPv4 loopback for reliable Windows connectivity
-if (!defined('DB_PORT'))    define('DB_PORT', 3306);                   // Standard MySQL port
-if (!defined('DB_NAME'))    define('DB_NAME', 'student_assignment_system'); // Target database name
-if (!defined('DB_USER'))    define('DB_USER', 'root');                 // Default XAMPP MySQL user
-if (!defined('DB_PASS'))    define('DB_PASS', '');                     // Default XAMPP MySQL password
-if (!defined('DB_CHARSET')) define('DB_CHARSET', 'utf8mb4');           // Full Unicode character set
+// --- Settings ---
+// These are the default XAMPP values. On a live server, use a
+// proper username and password instead of root with no password.
+define('DB_HOST', '127.0.0.1');
+define('DB_NAME', 'student_assignment_system');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_CHARSET', 'utf8mb4');
 
-// ─── PDO Configuration Options ───────────────────────────────
+// --- How we connect ---
+// PDO with prepared statements keeps our queries safe from SQL injection.
+// If something goes wrong, PDO throws an error instead of failing silently.
 $options = [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,  // Throw PDOException on query errors
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,        // Return associative arrays
-    PDO::ATTR_EMULATE_PREPARES   => false,                   // Use native prepared statements
-    PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES " . DB_CHARSET . " COLLATE utf8mb4_unicode_ci"
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,      // Throw errors as exceptions
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Results come back as arrays
+    PDO::ATTR_EMULATE_PREPARES => false,             // Use real prepared statements
 ];
 
-// ─── Establish Connection ────────────────────────────────────
-$dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
-
 try {
-    $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+    $pdo = new PDO(
+        "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET,
+        DB_USER,
+        DB_PASS,
+        $options
+    );
 } catch (PDOException $e) {
-    // If 127.0.0.1 connection fails, attempt fallback to localhost
+    // On some Windows setups '127.0.0.1' fails but 'localhost' works,
+    // so we try that once before giving up.
     try {
-        $dsnFallback = "mysql:host=localhost;dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
-        $pdo = new PDO($dsnFallback, DB_USER, DB_PASS, $options);
-    } catch (PDOException $eFallback) {
-        // Securely log technical error details to server log without exposing to browser
-        error_log('Database connection error: ' . $eFallback->getMessage());
-        
-        // Show clean, safe message to the user
-        die("<div style='font-family:sans-serif;max-width:600px;margin:50px auto;padding:25px;background:#ffffff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.1);border-left:5px solid #dc3545;'>
-                <h3 style='color:#dc3545;margin-top:0;'>&#9888; Database Connection Failed</h3>
-                <p style='color:#495057;'>Could not connect to the MySQL database server. Please verify:</p>
-                <ul style='color:#495057;line-height:1.8;'>
-                    <li>XAMPP MySQL is active (click <strong>Start</strong> in XAMPP Control Panel).</li>
-                    <li>The database <strong>" . htmlspecialchars(DB_NAME) . "</strong> has been imported in phpMyAdmin.</li>
-                </ul>
-                <p style='color:#6c757d;font-size:0.88rem;margin-bottom:0;'>Technical diagnostics have been securely recorded.</p>
-             </div>");
+        $pdo = new PDO(
+            "mysql:host=localhost;dbname=" . DB_NAME . ";charset=" . DB_CHARSET,
+            DB_USER,
+            DB_PASS,
+            $options
+        );
+    } catch (PDOException $e2) {
+        // Write the real error to the server log only - never show it on screen.
+        error_log('Database connection failed: ' . $e2->getMessage());
+
+        // A short, plain message for the user.
+        die('<h3>Database Connection Failed</h3>'
+            . '<p>Could not connect to MySQL. Please check that MySQL is running in XAMPP '
+            . 'and the database "' . htmlspecialchars(DB_NAME) . '" has been imported.</p>');
     }
 }
-?>
