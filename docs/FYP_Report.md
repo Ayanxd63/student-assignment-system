@@ -11,16 +11,27 @@
 ---
 
 ### Submitted by:
-1. **Ibad Ullah** (Roll No / Reg No: [Student Roll/Registration Number])
-2. **Muhammad Ilyas** (Roll No / Reg No: [Student Roll/Registration Number])
-3. **Haroon Rashid** (Roll No / Reg No: [Student Roll/Registration Number])
+1. **Ibad Ullah** (Team Lead) — Roll No / Reg No: [Student Roll/Registration Number]
+2. **Muhammad Ilyas** — Roll No / Reg No: [Student Roll/Registration Number]
+3. **Haroon Rashid** — Roll No / Reg No: [Student Roll/Registration Number]
 
 ### Project Supervisor:
-[Project Supervisor Name], [Department/Designation]  
+**Professor Zia Ud Din**, Department of Computer Science
 Government Degree College Totakan
 
 ### Session / Academic Year:
-[Academic Session, e.g., 2022–2026]
+2022–2026
+
+---
+
+## TEAM & ROLES
+The three members worked as friends on one team, with Ibad Ullah leading the work:
+
+- **Ibad Ullah (Team Lead):** Designed the whole system and built it — backend in PHP, login and role checks, security, database design, file uploads, notifications, testing and deployment.
+- **Muhammad Ilyas:** Helped with the database — schema review, SQL queries and seed data.
+- **Haroon Rashid:** Helped with the interface — UI review, testing support and documentation.
+
+The system itself was designed and built by Ibad Ullah, using the Antigravity IDE, with the other two members supporting in the smaller roles above.
 
 ---
 
@@ -317,27 +328,24 @@ The schema establishes 14 explicit foreign keys ensuring complete referential in
 ---
 
 ## 17. TESTING METHODOLOGY
-Testing was conducted utilizing a hybrid approach:
-- **Unit / Scripted Verification:** Standalone diagnostic scripts (`test_step12.php`, `test_step13.php`, `teacher/test_step6.php`, `teacher/test_step7.php`, `student/test_step8.php`, `student/test_step9.php`, `database/db_test.php`) testing core functions, security barriers, and database transactions.
-- **Integration Testing:** End-to-end verification of the coursework pipeline from assignment creation by a teacher to submission by a student, followed by grading and feedback verification.
-- **Security Boundary Testing:** Attempted cross-role URL tampering, SQL injection payloads in search boxes, and unauthorized direct file access.
+Testing was done in three layers, and every result was written down in `docs/Testing_Report.md`:
+- **Functional testing:** Each panel was tested end to end — admin creating programs and subjects, a teacher publishing an assignment, a student submitting it, and the teacher grading it with feedback.
+- **Security testing:** We tried cross-role URL tampering (opening another role's pages while logged in as a student), SQL injection payloads in search boxes, and direct file access without login. All of these were blocked.
+- **Database testing:** Schema checks, all 14 foreign keys, seed data (5 programs, 32 semesters), and pagination math were verified against the live database.
 
 ---
 
 ## 18. TEST CASES AND ACTUAL RESULTS
-A total of **85+ automated and functional test assertions** were executed during project development. All executed tests passed with a **100% success rate**.
+A total of **114 test cases** were run. **113 passed, 0 failed, and 1 was not tested** — the live email (SMTP) test, because it needs a real mail server and the college labs are offline. The full case-by-case list is in `docs/Testing_Report.md`.
 
-| Test Suite | Scope | Total Tests | Passed | Failed | Status |
-|------------|-------|-------------|--------|--------|--------|
-| `database/db_test.php` | Schema, Tables, 14 Foreign Keys, Seed Data | 6 Suites | 6 | 0 | **PASSED** |
-| `teacher/test_step6.php` | Teacher Authentication, RBAC, Isolated Views | 16 Tests | 16 | 0 | **PASSED** |
-| `teacher/test_step7.php` | Assignment CRUD, File Uploads, Archival Safety | 16 Tests | 16 | 0 | **PASSED** |
-| `student/test_step8.php` | Student Portal, Enrolled Filtering, Zero-Data | 16 Tests | 16 | 0 | **PASSED** |
-| `student/test_step9.php` | Student Assignment Viewing & Authenticated Download | 20 Tests | 20 | 0 | **PASSED** |
-| `test_step12.php` | Search, Filtering, Pagination & SQLi Defense | 20 Tests | 20 | 0 | **PASSED** |
-| `test_step13.php` | Notifications, Ownership & CLI Deadline Daemon | 15 Tests | 15 | 0 | **PASSED** |
-
-*(Comprehensive individual test step breakdown is documented in `docs/Testing_Report.md`)*
+| Area tested | Result |
+|------------|--------|
+| Database schema, foreign keys, seed data | PASSED |
+| Teacher login, role checks, assignment work | PASSED |
+| Student portal, enrolled filtering, downloads | PASSED |
+| Search, filters, pagination, SQL injection defense | PASSED |
+| Notifications, deadline reminders, ownership checks | PASSED |
+| Live email (SMTP) delivery | NOT TESTED — needs a live mail server |
 
 ---
 

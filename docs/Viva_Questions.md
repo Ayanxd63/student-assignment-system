@@ -240,9 +240,9 @@ Boundaries are enforced by calling `requireRole(ROLE_NAME)` at the top of every 
 
 #### Q43: What was each team member's role in this project?
 **Ans:**
-- **Ibad Ullah:** Team Lead, backend PHP architecture, authentication, RBAC, and security engineering.
-- **Muhammad Ilyas:** Database schema design, SQL optimization, foreign key constraints, and seed data.
-- **Haroon Rashid:** Frontend UI/UX development, Bootstrap 5 integration, mobile responsiveness, and quality assurance testing.
+- **Ibad Ullah:** Team Lead — designed the whole system and built it: backend PHP architecture, authentication, RBAC, security engineering, database and testing.
+- **Muhammad Ilyas:** Database support — schema review, SQL queries and seed data.
+- **Haroon Rashid:** UI review, testing support and documentation.
 
 #### Q44: If an examiner asks to demonstrate SQL Injection immunity, how will you prove it?
 **Ans:** Enter `' OR 1=1 -- ` into any search bar (e.g., assignment search). The system safely treats the string as a literal search term, returns 0 matching results, and throws no SQL syntax errors because PDO parameterized bindings separate data from code.
